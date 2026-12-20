@@ -17,6 +17,8 @@ export function createInput(canvas) {
     };
   };
 
+  const clearKeys = () => { held.clear(); pressed.length = 0; };
+
   addEventListener('keydown', (e) => {
     const k = e.key.toLowerCase();
     if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
@@ -24,6 +26,10 @@ export function createInput(canvas) {
     held.add(k);
   });
   addEventListener('keyup', (e) => held.delete(e.key.toLowerCase()));
+  addEventListener('blur', clearKeys);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearKeys();
+  });
   canvas.addEventListener('mousemove', (e) => Object.assign(mouse, toWorld(e)));
   canvas.addEventListener('mousedown', (e) => clicks.push(toWorld(e)));
 
